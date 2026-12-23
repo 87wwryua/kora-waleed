@@ -1,3 +1,4 @@
+
 require("dotenv").config();
 
 const express = require("express");
@@ -13,6 +14,7 @@ const headers = {
     "Content-Type": "application/json"
 };
 
+// جلب بيانات المباريات والدوريات
 async function getFixtures(endpoint, params = {}) {
     const query = new URLSearchParams(params);
     const url = `${API_URL}${endpoint}?${query.toString()}`;
@@ -85,6 +87,7 @@ app.get("/api/leagues", async (req, res) => {
     }
 });
 
+// تشغيل السيرفر
 app.listen(PORT, "0.0.0.0", () => {
     console.log(`KORA WALEED running at http://localhost:${PORT}`);
 });
