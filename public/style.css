@@ -217,3 +217,69 @@ footer {
   color: #b8c5d9;
   text-align: center;
 }
+
+/* KORA WALEED - FIX STANDINGS TABLE */
+
+#league-standings .table-wrapper {
+    width: 100% !important;
+    overflow-x: auto !important;
+    border: 1px solid #278aff !important;
+    border-radius: 14px !important;
+}
+
+#league-standings .standings-table {
+    width: 1100px !important;
+    min-width: 1100px !important;
+    table-layout: fixed !important;
+    border-collapse: collapse !important;
+    direction: rtl !important;
+}
+
+#league-standings .standings-table th,
+#league-standings .standings-table td {
+    width: 100px !important;
+    min-width: 100px !important;
+    padding: 16px 10px !important;
+    text-align: center !important;
+    border-left: 1px solid #304866 !important;
+    border-bottom: 1px solid #304866 !important;
+    font-size: 15px !important;
+    white-space: nowrap !important;
+}
+
+#league-standings .standings-table th:nth-child(1),
+#league-standings .standings-table td:nth-child(1) {
+    width: 60px !important;
+}
+
+#league-standings .standings-table th:nth-child(2),
+#league-standings .standings-table td:nth-child(2) {
+    width: 240px !important;
+    text-align: right !important;
+}
+
+#league-standings .standings-table thead th {
+    background: #1c3555 !important;
+    color: #65b5ff !important;
+    font-weight: 900 !important;
+}
+
+#league-standings .standings-table tbody tr:nth-child(even) {
+    background: #172943 !important;
+}
+
+#league-standings .standings-table tbody tr:hover {
+    background: #203d60 !important;
+}
+
+#league-standings .standings-team {
+    flex-direction: row !important;
+    justify-content: flex-start !important;
+    gap: 12px !important;
+}
+
+#league-standings .standings-team img {
+    width: 32px !important;
+    height: 32px !important;
+    object-fit: contain !important;
+}
