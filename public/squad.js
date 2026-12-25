@@ -79,7 +79,7 @@ async function loadSquad() {
 
                     <p>${escapeHTML(positionCode(player.position))}</p>
 
-                    <p>رقم القميص: غير متوفر</p>
+                    
 
                     <p>الجنسية: ${escapeHTML(player.nationality || "—")}</p>
                 </div>

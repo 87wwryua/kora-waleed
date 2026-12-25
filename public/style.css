@@ -283,3 +283,561 @@ footer {
     height: 32px !important;
     object-fit: contain !important;
 }
+
+/* تحسين تنسيق جدول ترتيب الدوري */
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.standings-table {
+    width: 100%;
+    min-width: 900px;
+    border-collapse: separate;
+    border-spacing: 0;
+    table-layout: auto;
+}
+
+.standings-table th,
+.standings-table td {
+    padding: 12px 15px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.standings-table th:first-child,
+.standings-table td:first-child {
+    min-width: 65px;
+}
+
+.standings-table th:nth-child(2),
+.standings-table td:nth-child(2) {
+    min-width: 220px;
+    text-align: right;
+}
+
+.standings-table th:nth-child(n+3),
+.standings-table td:nth-child(n+3) {
+    min-width: 65px;
+}
+
+/* KORA WALEED - Comfortable Standings Design */
+
+.standings-table {
+    border-collapse: separate;
+    border-spacing: 0 6px;
+    min-width: 900px;
+}
+
+.standings-table thead th {
+    background: #101d30;
+    color: #9eacc1;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 15px 12px;
+    border: none;
+}
+
+.standings-table tbody tr {
+    background: #101a2b;
+    transition: background 0.2s ease;
+}
+
+.standings-table tbody tr:hover {
+    background: #1a2a40;
+}
+
+.standings-table tbody td {
+    padding: 14px 12px;
+    border: none;
+    color: #e2e8f0;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.standings-table tbody td:first-child {
+    color: #94a3b8;
+    border-radius: 0 8px 8px 0;
+}
+
+.standings-table tbody td:last-child {
+    color: #38bdf8;
+    border-radius: 8px 0 0 8px;
+}
+
+.standings-table a {
+    color: #eaf2ff;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.standings-table a:hover {
+    color: #38bdf8;
+}
+
+.standings-table img {
+    margin-left: 7px;
+    vertical-align: middle;
+}
+
+/* تنسيق بطاقات مباريات الدوري */
+.match-card {
+    padding: 12px 16px;
+    margin-bottom: 10px;
+    border-radius: 12px;
+    background: #14243b;
+    border: 1px solid #29476b;
+}
+
+.match-card > p {
+    font-size: 12px;
+    color: #aebed2;
+    margin-bottom: 8px;
+}
+
+.match-teams {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.match-teams > div {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex: 1;
+    min-width: 0;
+}
+
+.match-teams > div:last-child {
+    justify-content: flex-start;
+}
+
+.match-teams img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+}
+
+.match-teams span {
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.match-teams strong {
+    font-size: 15px;
+    min-width: 42px;
+    text-align: center;
+    color: #55aaff;
+}
+
+/* =================================
+   KORA WALEED - PROFESSIONAL STATS
+================================= */
+
+#league-name {
+    font-size: 30px;
+    font-weight: 900;
+    margin-bottom: 18px;
+    color: #ffffff;
+}
+
+#back-link {
+    display: inline-block;
+    color: #72baff;
+    text-decoration: none;
+    font-weight: 700;
+    margin-bottom: 25px;
+    padding: 9px 16px;
+    background: #14243b;
+    border: 1px solid #29476b;
+    border-radius: 9px;
+}
+
+#back-link:hover {
+    background: #1b3c64;
+}
+
+/* التبويبات */
+
+.stats-tabs {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 10px;
+    background: #101b2d;
+    border: 1px solid #243b59;
+    border-radius: 14px;
+    margin-bottom: 22px;
+}
+
+.stats-tabs button {
+    flex: 1;
+    min-width: 140px;
+    padding: 13px 18px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: transparent;
+    color: #aebed2;
+    font-family: 'Cairo', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.stats-tabs button:hover {
+    background: #1a2c46;
+    color: white;
+}
+
+.stats-tabs button.active {
+    background: #1768ca;
+    color: white;
+    border-color: #398fff;
+}
+
+/* إخفاء تبويب اللاعبين مؤقتًا */
+
+.stats-tabs button[data-tab="players"],
+#players {
+    display: none !important;
+}
+
+/* الأقسام */
+
+.stats-section {
+    background: #101b2d;
+    border: 1px solid #243b59;
+    border-radius: 16px;
+    padding: 22px;
+    margin-bottom: 25px;
+    min-width: 0;
+}
+
+.stats-section[hidden] {
+    display: none !important;
+}
+
+#stats-message {
+    color: #8dbfff;
+    font-size: 14px;
+    margin: 15px 0;
+    padding: 12px 16px;
+    background: #10243d;
+    border-radius: 9px;
+}
+
+/* بطاقات الأرقام */
+
+#stats-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+#stats-cards .stat-card {
+    background: linear-gradient(145deg, #192e4b, #122139);
+    border: 1px solid #29476b;
+    border-radius: 13px;
+    padding: 22px 15px;
+    text-align: center;
+    min-width: 0;
+    transition: 0.2s;
+}
+
+#stats-cards .stat-card:hover {
+    transform: translateY(-3px);
+    border-color: #278aff;
+}
+
+#stats-cards .stat-card h3 {
+    color: #a9bed8;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+#stats-cards .stat-card strong {
+    display: block;
+    color: #55adff;
+    font-size: 30px;
+    font-weight: 900;
+    direction: ltr;
+}
+
+/* أبرز الإحصائيات */
+
+#highlights {
+    background: #14243b;
+    border: 1px solid #29476b;
+    border-radius: 13px;
+    padding: 22px;
+}
+
+#highlights h2,
+#teams-stats h2 {
+    color: #ffffff;
+    font-size: 21px;
+    margin-bottom: 20px;
+}
+
+#highlights p {
+    padding: 13px 15px;
+    margin-bottom: 9px;
+    background: #1a2c46;
+    border-radius: 9px;
+    border-right: 3px solid #278aff;
+    color: #c9d7e9;
+    line-height: 1.9;
+}
+
+#highlights strong {
+    color: #62b5ff;
+}
+
+/* جدول إحصائيات الأندية */
+
+#teams-stats {
+    width: 100%;
+    min-width: 0;
+}
+
+#teams-stats .table-container {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #29476b;
+    border-radius: 12px;
+    background: #0d1727;
+    scrollbar-width: thin;
+    scrollbar-color: #278aff #101b2d;
+}
+
+#teams-stats table {
+    width: 100%;
+    min-width: 950px;
+    border-collapse: separate;
+    border-spacing: 0;
+    table-layout: auto;
+    direction: rtl;
+}
+
+#teams-stats thead th {
+    background: #1b3555;
+    color: #80c1ff;
+    font-size: 13px;
+    font-weight: 900;
+    padding: 17px 13px;
+    white-space: nowrap;
+    text-align: center;
+    border-bottom: 1px solid #365579;
+}
+
+#teams-stats tbody td {
+    padding: 15px 13px;
+    text-align: center;
+    white-space: nowrap;
+    font-size: 13px;
+    font-weight: 700;
+    color: #dce8f7;
+    border-bottom: 1px solid #223650;
+}
+
+#teams-stats tbody tr:nth-child(even) {
+    background: #14243b;
+}
+
+#teams-stats tbody tr:hover {
+    background: #203d60;
+}
+
+#teams-stats tbody tr:last-child td {
+    border-bottom: none;
+}
+
+#teams-stats th:nth-child(2),
+#teams-stats td:nth-child(2) {
+    text-align: right;
+    min-width: 190px;
+}
+
+#teams-stats td:nth-child(2) {
+    font-weight: 800;
+    color: #ffffff;
+}
+
+#teams-stats td img {
+    width: 25px;
+    height: 25px;
+    object-fit: contain;
+    vertical-align: middle;
+    margin-left: 9px;
+}
+
+#teams-stats td:last-child strong {
+    color: #55adff;
+    font-size: 15px;
+}
+
+/* الجوال */
+
+@media (max-width: 650px) {
+    #league-name {
+        font-size: 23px;
+    }
+
+    .stats-section {
+        padding: 13px;
+    }
+
+    .stats-tabs {
+        gap: 7px;
+        padding: 7px;
+    }
+
+    .stats-tabs button {
+        min-width: 110px;
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    #stats-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+    }
+
+    #stats-cards .stat-card {
+        padding: 17px 8px;
+    }
+
+    #stats-cards .stat-card h3 {
+        font-size: 12px;
+    }
+
+    #stats-cards .stat-card strong {
+        font-size: 25px;
+    }
+
+    #highlights {
+        padding: 14px;
+    }
+
+    #highlights p {
+        font-size: 13px;
+    }
+}
+
+/* تصنيفات الأندية التفاعلية */
+
+.ranking-description {
+    color: #a9bed8;
+    margin-bottom: 18px;
+    font-size: 14px;
+}
+
+.ranking-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.ranking-option {
+    background: #172943;
+    border: 1px solid #29476b;
+    border-radius: 12px;
+    padding: 16px;
+    color: white;
+    text-align: right;
+    font-family: 'Cairo', sans-serif;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.ranking-option span,
+.ranking-option small {
+    display: block;
+}
+
+.ranking-option span {
+    font-size: 15px;
+    font-weight: 900;
+    margin-bottom: 5px;
+}
+
+.ranking-option small {
+    color: #9eb4ce;
+    font-size: 11px;
+}
+
+.ranking-option:hover,
+.ranking-option.active {
+    background: #174d87;
+    border-color: #399aff;
+}
+
+.ranking-option.active small {
+    color: #d5eaff;
+}
+
+.ranking-results {
+    background: #0d1727;
+    border: 1px solid #29476b;
+    border-radius: 13px;
+    padding: 18px;
+}
+
+.ranking-results h3 {
+    font-size: 19px;
+    color: #72baff;
+    margin-bottom: 16px;
+}
+
+.ranking-position {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: #1b3555;
+    color: #80c1ff;
+    font-weight: 900;
+}
+
+.ranking-team {
+    text-align: right !important;
+    min-width: 190px;
+}
+
+.ranking-team img {
+    width: 27px;
+    height: 27px;
+    object-fit: contain;
+    vertical-align: middle;
+    margin-left: 8px;
+}
+
+.ranking-value {
+    color: #64b5ff !important;
+    font-weight: 900 !important;
+    font-size: 16px !important;
+}
+
+@media (max-width: 650px) {
+    .ranking-options {
+        grid-template-columns: 1fr;
+    }
+
+    .ranking-option {
+        padding: 13px;
+    }
+
+    .ranking-results {
+        padding: 10px;
+    }
+}

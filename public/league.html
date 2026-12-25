@@ -7,6 +7,47 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>KORA WALEED | تفاصيل الدوري</title>
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        .league-menu {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+        }
+
+        .league-menu a {
+            display: block;
+            background: #14243b;
+            border: 1px solid #29476b;
+            border-radius: 14px;
+            padding: 25px;
+            color: white;
+            text-decoration: none;
+            transition: 0.25s;
+        }
+
+        .league-menu a:hover {
+            background: #174b88;
+            border-color: #278aff;
+            transform: translateY(-4px);
+        }
+
+        .league-menu h3 {
+            color: #55aaff;
+            margin-bottom: 8px;
+            font-size: 21px;
+        }
+
+        .league-menu p {
+            color: #b8c5d9;
+            font-size: 14px;
+        }
+
+        .league-icon {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+    </style>
 </head>
 
 <body>
@@ -19,24 +60,50 @@
     </header>
 
     <main>
+
         <section class="hero">
             <h2 id="league-name">جاري تحميل الدوري...</h2>
-            <p>معلومات ومباريات وترتيب الدوري</p>
+            <p>كل ما يخص الدوري في مكان واحد</p>
         </section>
 
         <section>
-            <h2>🏆 ترتيب الفرق</h2>
-            <div id="league-standings">
-                جاري تحميل الترتيب...
+            <h2>🏆 أقسام الدوري</h2>
+
+            <div class="league-menu">
+
+                <a id="overview-link" href="#">
+                    <div class="league-icon">🏠</div>
+                    <h3>نظرة عامة</h3>
+                    <p>الصفحة الرئيسية للدوري</p>
+                </a>
+
+                <a id="standings-link" href="#">
+                    <div class="league-icon">🏆</div>
+                    <h3>ترتيب الفرق</h3>
+                    <p>جدول الترتيب والنقاط والإحصائيات</p>
+                </a>
+
+                <a id="matches-link" href="#">
+                    <div class="league-icon">⚽</div>
+                    <h3>المباريات والنتائج</h3>
+                    <p>المباريات القادمة والنتائج السابقة</p>
+                </a>
+
+                <a id="teams-link" href="#">
+                    <div class="league-icon">🛡️</div>
+                    <h3>فرق الدوري</h3>
+                    <p>قائمة الفرق المشاركة في الدوري</p>
+                </a>
+
+                <a id="stats-link" href="#">
+                    <div class="league-icon">📊</div>
+                    <h3>الإحصائيات</h3>
+                    <p>إحصائيات الفرق واللاعبين المتاحة</p>
+                </a>
+
             </div>
         </section>
 
-        <section>
-            <h2>⚽ مباريات الدوري</h2>
-            <div id="league-matches">
-                جاري تحميل المباريات...
-            </div>
-        </section>
     </main>
 
     <footer>
@@ -44,7 +111,41 @@
         <p>جميع الحقوق محفوظة</p>
     </footer>
 
-    <script src="league.js"></script>
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const leagueId = params.get("league");
+
+        const leagueNames = {
+            15: "الدوري الإنجليزي الممتاز",
+            10: "الدوري الإسباني",
+            45: "دوري أبطال أوروبا"
+        };
+
+        const leagueName = document.getElementById("league-name");
+
+        if (!leagueNames[leagueId]) {
+            leagueName.textContent = "الدوري غير معروف";
+            document.querySelector(".league-menu").innerHTML =
+                "<p>رابط الدوري غير صحيح.</p>";
+        } else {
+            leagueName.textContent = leagueNames[leagueId];
+
+            document.getElementById("overview-link").href =
+                `league.html?league=${leagueId}`;
+
+            document.getElementById("standings-link").href =
+                `league-standings.html?league=${leagueId}`;
+
+            document.getElementById("matches-link").href =
+                `league-matches.html?league=${leagueId}`;
+
+            document.getElementById("teams-link").href =
+                `league-teams.html?league=${leagueId}`;
+
+            document.getElementById("stats-link").href =
+                `league-stats.html?league=${leagueId}`;
+        }
+    </script>
 
 </body>
 </html>

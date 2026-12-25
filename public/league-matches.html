@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KORA WALEED | مباريات الدوري</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>KORA WALEED ⚽</h1>
+    <nav>
+        <a href="index.html">الرئيسية</a>
+        <a id="back-link" href="#">العودة للدوري</a>
+    </nav>
+</header>
+
+<main>
+
+    <section class="hero">
+        <h2 id="league-name">مباريات ونتائج الدوري</h2>
+        <p>المباريات القادمة والنتائج السابقة</p>
+    </section>
+
+    <section>
+        <h2>المباريات القادمة</h2>
+        <div id="upcoming-matches">جاري تحميل المباريات...</div>
+    </section>
+
+    <section>
+        <h2>النتائج السابقة</h2>
+        <div id="previous-matches">جاري تحميل النتائج...</div>
+    </section>
+
+</main>
+
+<script>
+
+const params = new URLSearchParams(location.search);
+const leagueId = params.get("league");
+
+const leagueNames = {
+    15: "الدوري الإنجليزي الممتاز",
+    10: "الدوري الإسباني",
+    45: "دوري أبطال أوروبا"
+};
+
+const upcomingContainer = document.getElementById("upcoming-matches");
+const previousContainer = document.getElementById("previous-matches");
+
+document.getElementById("back-link").href =
+    `league.html?league=${encodeURIComponent(leagueId || "")}`;
+
+if (!leagueNames[leagueId]) {
+
+    document.getElementById("league-name").textContent = "الدوري غير معروف";
+    upcomingContainer.textContent = "رابط الدوري غير صحيح";
+    previousContainer.textContent = "رابط الدوري غير صحيح";
+
+} else {
+
+    document.getElementById("league-name").textContent =
+        leagueNames[leagueId];
+
+    loadMatches();
+}
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+async function loadMatches() {
+
+    try {
+
+        const query = `?league_id=${encodeURIComponent(leagueId)}`;
+
+        const [upcomingResponse, resultsResponse] = await Promise.all([
+            fetch(`/api/fixtures/upcoming${query}`),
+            fetch(`/api/fixtures/results${query}`)
+        ]);
+
+        if (!upcomingResponse.ok || !resultsResponse.ok) {
+            throw new Error("تعذر تحميل بيانات المباريات");
+        }
+
+        const upcomingData = await upcomingResponse.json();
+        const resultsData = await resultsResponse.json();
+
+        if (upcomingData.success === false || resultsData.success === false) {
+            throw new Error("تعذر الحصول على بيانات الدوري من المصدر");
+        }
+
+        const upcoming = upcomingData.data?.matches || [];
+        const results = resultsData.data?.matches || [];
+
+        renderMatches(upcoming, upcomingContainer, false);
+        renderMatches(results, previousContainer, true);
+
+    } catch (error) {
+
+        upcomingContainer.textContent = error.message;
+        previousContainer.textContent = error.message;
+
+    }
+}
+
+function renderMatches(matches, container, isResult) {
+
+    if (!matches.length) {
+        container.innerHTML = "<p>لا توجد مباريات متاحة حاليًا.</p>";
+        return;
+    }
+
+    container.innerHTML = matches.map(match => {
+
+        const home = match.home_team || {};
+        const away = match.away_team || {};
+        const goals = match.goals || {};
+
+        const score = isResult
+            ? `${escapeHTML(goals.home ?? "-")} - ${escapeHTML(goals.away ?? "-")}`
+            : "ضد";
+
+        const date = match.match_date
+            ? new Date(match.match_date).toLocaleString("ar-SA", {
+                dateStyle: "medium",
+                timeStyle: "short"
+            })
+            : "موعد غير محدد";
+
+        return `
+            <div class="match-card">
+
+                <p>${escapeHTML(date)}</p>
+
+                <div class="match-teams">
+
+                    <div>
+                        ${home.team_logo
+                            ? `<img src="${escapeHTML(home.team_logo)}" alt="">`
+                            : ""}
+                        <span>${escapeHTML(home.team_name || "الفريق الأول")}</span>
+                    </div>
+
+                    <strong>${score}</strong>
+
+                    <div>
+                        ${away.team_logo
+                            ? `<img src="${escapeHTML(away.team_logo)}" alt="">`
+                            : ""}
+                        <span>${escapeHTML(away.team_name || "الفريق الثاني")}</span>
+                    </div>
+
+                </div>
+
+                <p>${escapeHTML(match.status_localized || match.status || "")}</p>
+
+            </div>
+        `;
+
+    }).join("");
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KORA WALEED | إحصائيات الدوري</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>KORA WALEED ⚽</h1>
+    <nav>
+        <a href="index.html">الرئيسية</a>
+        <a href="league.html?league=15">الدوريات</a>
+    </nav>
+</header>
+
+<main>
+    <h1 id="league-name">إحصائيات الدوري</h1>
+    <a id="back-link" href="league.html">العودة للدوري</a>
+
+    <div class="stats-tabs">
+        <button class="active" data-tab="overview">نظرة عامة</button>
+        <button data-tab="clubs">إحصائيات الأندية</button>
+        <button data-tab="players">إحصائيات اللاعبين</button>
+    </div>
+
+    <p id="stats-message">جاري التحميل...</p>
+
+    <section id="overview" class="stats-section">
+        <div id="stats-cards"></div>
+        <div id="highlights"></div>
+    </section>
+
+    <section id="clubs" class="stats-section" hidden>
+        <div id="teams-stats"></div>
+    </section>
+
+    <section id="players" class="stats-section" hidden>
+        <h2>إحصائيات اللاعبين</h2>
+        <p>إحصائيات اللاعبين غير متاحة حاليًا من مصدر البيانات.</p>
+    </section>
+</main>
+
+<script src="league-stats.js"></script>
+</body>
+</html>
