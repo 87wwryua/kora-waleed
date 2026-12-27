@@ -115,6 +115,29 @@
         <small>الإحصائيات</small>
     </a>
 </nav>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const links = document.querySelectorAll(".mobile-bottom-nav a");
+
+    function updateActiveLink() {
+        const currentHash = window.location.hash || "#home";
+
+        links.forEach(link => {
+            link.classList.toggle(
+                "active",
+                link.getAttribute("href") === currentHash
+            );
+        });
+    }
+
+    links.forEach(link => {
+        link.addEventListener("click", updateActiveLink);
+    });
+
+    window.addEventListener("hashchange", updateActiveLink);
+    updateActiveLink();
+});
+</script>
     <script src="script.js"></script>
 
     <!-- تشغيل Service Worker -->

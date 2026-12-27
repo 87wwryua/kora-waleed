@@ -1184,3 +1184,17 @@ body {
         color: #3994ff;
     }
 }
+@media (max-width: 768px) {
+    .mobile-bottom-nav a.active {
+        color: #3994ff;
+    }
+
+    .mobile-bottom-nav a.active span {
+        transform: translateY(-3px);
+        filter: drop-shadow(0 0 6px #3994ff);
+    }
+
+    .mobile-bottom-nav a.active small {
+        font-weight: 800;
+    }
+}
