@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&display=swap');
 
 * {
     margin: 0;
@@ -1103,4 +1103,84 @@ footer {
         transition-duration: 0.01ms !important;
     }
 }
+/* تحسين خط الدوريات */
+body {
+    font-family: 'IBM Plex Sans Arabic', sans-serif;
+}
 
+#world h2 {
+    font-size: 30px;
+    font-weight: 800;
+    color: #ffffff;
+}
+
+#leagues a {
+    font-family: 'IBM Plex Sans Arabic', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: #eaf2ff;
+    text-decoration: none;
+    transition: 0.25s ease;
+}
+
+#leagues a:hover {
+    color: #3994ff;
+    transform: translateX(-5px);
+}
+/* Mobile Bottom Navigation */
+.mobile-bottom-nav {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    body {
+        padding-bottom: 85px;
+    }
+
+    header nav {
+        display: none;
+    }
+
+    .mobile-bottom-nav {
+        display: flex;
+        position: fixed;
+        bottom: 0;
+        right: 0;
+        width: 100%;
+        height: 75px;
+        background: rgba(13, 25, 43, 0.97);
+        border-top: 1px solid #263d5b;
+        justify-content: space-around;
+        align-items: center;
+        z-index: 9999;
+        padding-bottom: env(safe-area-inset-bottom);
+        backdrop-filter: blur(15px);
+    }
+
+    .mobile-bottom-nav a {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        color: #8fa4bf;
+        text-decoration: none;
+        font-size: 12px;
+        transition: 0.2s;
+    }
+
+    .mobile-bottom-nav a span {
+        font-size: 21px;
+    }
+
+    .mobile-bottom-nav a small {
+        font-size: 10px;
+        font-weight: 600;
+    }
+
+    .mobile-bottom-nav a:active,
+    .mobile-bottom-nav a:hover {
+        color: #3994ff;
+    }
+}
