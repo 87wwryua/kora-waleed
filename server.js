@@ -1,13 +1,31 @@
 
-require("dotenv").config();
-
+const path = require("path");
+const dotenv = require("dotenv");
 const express = require("express");
+const Parser = require("rss-parser");
+
+dotenv.config({
+    path: path.join(__dirname, ".env"),
+    override: true
+});
+
 const app = express();
+const rssParser = new Parser();
 
 const PORT = process.env.PORT || 3000;
-const API_URL = "https://footballdata.io/api/v1";
 
-app.use(express.static(__dirname + "/public"));
+const API_URL = "https://footballdata.io/api/v1";
+const PITCH_API_URL = "https://api.pitchapi.dev/v1";
+
+app.use(express.json());
+app.use(express.static(path.join(__dirname, "public")));
+
+console.log("ENV LOADED:", Boolean(process.env.PITCH_API_KEY));
+console.log("SERVER FOLDER:", __dirname);
+
+// =====================================
+// Football Data API
+// =====================================
 
 const headers = {
     Authorization: `Bearer ${process.env.FOOTBALL_DATA_KEY}`,
@@ -45,13 +63,8 @@ async function getFixtures(endpoint, params = {}) {
 
 function getItems(data, key) {
     if (Array.isArray(data)) return data;
-
     if (Array.isArray(data?.[key])) return data[key];
-
-    if (Array.isArray(data?.data?.[key])) {
-        return data.data[key];
-    }
-
+    if (Array.isArray(data?.data?.[key])) return data.data[key];
     if (Array.isArray(data?.data)) return data.data;
 
     return [];
@@ -84,8 +97,17 @@ function convertMatch(match) {
         },
 
         goals: {
-            home: match.score?.home ?? match.goals?.home ?? match.score?.fullTime?.home ?? null,
-            away: match.score?.away ?? match.goals?.away ?? match.score?.fullTime?.away ?? null
+            home:
+                match.score?.home ??
+                match.goals?.home ??
+                match.score?.fullTime?.home ??
+                null,
+
+            away:
+                match.score?.away ??
+                match.goals?.away ??
+                match.score?.fullTime?.away ??
+                null
         },
 
         league: {
@@ -105,7 +127,6 @@ function getLeagueParams(req) {
     const leagueId = req.query.league_id;
 
     if (leagueId === undefined) return {};
-
     if (!leagues[leagueId]) return null;
 
     return { league_id: leagueId };
@@ -149,15 +170,26 @@ function extractTeamsFromMatches(matches, leagueId) {
     return [...uniqueTeams.values()];
 }
 
-// اختبار السيرفر
+// =====================================
+// Test routes
+// =====================================
+
+app.get("/test-route", (req, res) => {
+    res.send("ROUTE WORKS");
+});
+
 app.get("/api/test", (req, res) => {
     res.json({
         message: "KORA WALEED server is running",
-        keyExists: Boolean(process.env.FOOTBALL_DATA_KEY)
+        footballKeyExists: Boolean(process.env.FOOTBALL_DATA_KEY),
+        pitchKeyExists: Boolean(process.env.PITCH_API_KEY)
     });
 });
 
-// مباريات اليوم
+// =====================================
+// Today's matches
+// =====================================
+
 app.get("/api/fixtures", async (req, res) => {
     try {
         const params = getLeagueParams(req);
@@ -168,13 +200,22 @@ app.get("/api/fixtures", async (req, res) => {
 
         const matches = getItems(result.data, "matches").map(convertMatch);
 
-        res.json({ success: true, data: { matches } });
+        res.json({
+            success: true,
+            data: { matches }
+        });
     } catch (error) {
-        res.status(500).json({ success: false, error: error.message });
+        res.status(500).json({
+            success: false,
+            error: error.message
+        });
     }
 });
 
-// المباريات القادمة
+// =====================================
+// Upcoming matches
+// =====================================
+
 app.get("/api/fixtures/upcoming", async (req, res) => {
     try {
         const params = getLeagueParams(req);
@@ -185,13 +226,22 @@ app.get("/api/fixtures/upcoming", async (req, res) => {
 
         const matches = getItems(result.data, "matches").map(convertMatch);
 
-        res.json({ success: true, data: { matches } });
+        res.json({
+            success: true,
+            data: { matches }
+        });
     } catch (error) {
-        res.status(500).json({ success: false, error: error.message });
+        res.status(500).json({
+            success: false,
+            error: error.message
+        });
     }
 });
 
-// المباريات المباشرة
+// =====================================
+// Live matches
+// =====================================
+
 app.get("/api/fixtures/live", async (req, res) => {
     try {
         const params = getLeagueParams(req);
@@ -202,19 +252,29 @@ app.get("/api/fixtures/live", async (req, res) => {
 
         const matches = getItems(result.data, "matches").map(convertMatch);
 
-        res.json({ success: true, data: { matches } });
+        res.json({
+            success: true,
+            data: { matches }
+        });
     } catch (error) {
-        res.status(500).json({ success: false, error: error.message });
+        res.status(500).json({
+            success: false,
+            error: error.message
+        });
     }
 });
 
-// النتائج السابقة مع دعم صفحات الموسم الكامل
+// =====================================
+// Previous results
+// =====================================
+
 app.get("/api/fixtures/results", async (req, res) => {
     try {
         const leagueParams = getLeagueParams(req);
         if (leagueParams === null) return invalidLeague(res);
 
         const seasonId = req.query.season_id || null;
+
         const requestedPage = req.query.page
             ? Number(req.query.page)
             : null;
@@ -240,7 +300,9 @@ app.get("/api/fixtures/results", async (req, res) => {
             if (req.query[key]) filters[key] = req.query[key];
         }
 
-        const fetchAllPages = Boolean(seasonId && requestedPage === null);
+        const fetchAllPages = Boolean(
+            seasonId && requestedPage === null
+        );
 
         const cacheKey = JSON.stringify({
             leagueParams,
@@ -281,7 +343,6 @@ app.get("/api/fixtures/results", async (req, res) => {
         let allMatches = getItems(firstResult.data, "matches");
         const pagination = firstResult.data.meta?.pagination ?? null;
 
-        // عند تحديد الموسم دون تحديد صفحة، نجلب جميع الصفحات
         if (
             fetchAllPages &&
             pagination &&
@@ -306,16 +367,12 @@ app.get("/api/fixtures/results", async (req, res) => {
                     return sendError(res, pageResult);
                 }
 
-                const pageMatches = getItems(
-                    pageResult.data,
-                    "matches"
+                allMatches.push(
+                    ...getItems(pageResult.data, "matches")
                 );
-
-                allMatches.push(...pageMatches);
             }
         }
 
-        // إزالة المباريات المكررة
         const uniqueMatches = [
             ...new Map(
                 allMatches.map(match => [
@@ -330,9 +387,11 @@ app.get("/api/fixtures/results", async (req, res) => {
             league_id: leagueParams.league_id || null,
             season_id: seasonId,
             count: uniqueMatches.length,
+
             data: {
                 matches: uniqueMatches.map(convertMatch)
             },
+
             meta: {
                 pagination,
                 all_pages_fetched: fetchAllPages,
@@ -340,6 +399,7 @@ app.get("/api/fixtures/results", async (req, res) => {
                     ? Number(pagination?.total_pages || 1)
                     : 1
             },
+
             cached: false
         };
 
@@ -349,6 +409,7 @@ app.get("/api/fixtures/results", async (req, res) => {
         });
 
         res.json(responseData);
+
     } catch (error) {
         res.status(500).json({
             success: false,
@@ -357,7 +418,10 @@ app.get("/api/fixtures/results", async (req, res) => {
     }
 });
 
-// الدوريات
+// =====================================
+// Old leagues
+// =====================================
+
 app.get("/api/leagues", async (req, res) => {
     try {
         const result = await getFixtures("/leagues");
@@ -372,28 +436,11 @@ app.get("/api/leagues", async (req, res) => {
                 image: item.image
             }));
 
-        res.json({ success: true, data: available });
-    } catch (error) {
-        res.status(500).json({ success: false, error: error.message });
-    }
-});
-
-// مواسم الدوري
-app.get("/api/leagues/:id/seasons", async (req, res) => {
-    try {
-        const leagueId = req.params.id;
-
-        if (!leagues[leagueId]) return invalidLeague(res);
-
-        const result = await getFixtures(`/leagues/${leagueId}/seasons`);
-        if (result.status !== 200) return sendError(res, result);
-
         res.json({
             success: true,
-            league: leagues[leagueId],
-            data: result.data.data ?? result.data,
-            meta: result.data.meta ?? null
+            data: available
         });
+
     } catch (error) {
         res.status(500).json({
             success: false,
@@ -402,7 +449,41 @@ app.get("/api/leagues/:id/seasons", async (req, res) => {
     }
 });
 
-// ترتيب الدوري
+// =====================================
+// Old league seasons
+// =====================================
+
+app.get("/api/leagues/:id/seasons", async (req, res) => {
+    try {
+        const leagueId = req.params.id;
+
+        if (!leagues[leagueId]) return invalidLeague(res);
+
+        const result = await getFixtures(
+            `/leagues/${leagueId}/seasons`
+        );
+
+        if (result.status !== 200) return sendError(res, result);
+
+        res.json({
+            success: true,
+            league: leagues[leagueId],
+            data: result.data.data ?? result.data,
+            meta: result.data.meta ?? null
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            error: error.message
+        });
+    }
+});
+
+// =====================================
+// Old league standings
+// =====================================
+
 app.get("/api/standings", async (req, res) => {
     try {
         const leagueId = req.query.league;
@@ -432,6 +513,7 @@ app.get("/api/standings", async (req, res) => {
                 standings
             }
         });
+
     } catch (error) {
         res.status(500).json({
             success: false,
@@ -440,7 +522,10 @@ app.get("/api/standings", async (req, res) => {
     }
 });
 
-// اختبار الفرق من endpoint الرسمي للمسابقة مع دعم الصفحات
+// =====================================
+// Check league teams
+// =====================================
+
 app.get("/api/leagues/:id/teams-check", async (req, res) => {
     try {
         const leagueId = req.params.id;
@@ -501,6 +586,7 @@ app.get("/api/leagues/:id/teams-check", async (req, res) => {
         });
 
         res.json(responseData);
+
     } catch (error) {
         res.status(500).json({
             success: false,
@@ -509,7 +595,10 @@ app.get("/api/leagues/:id/teams-check", async (req, res) => {
     }
 });
 
-// فرق الدوري
+// =====================================
+// Old league teams
+// =====================================
+
 app.get("/api/leagues/:id/teams", async (req, res) => {
     try {
         const leagueId = req.params.id;
@@ -533,6 +622,7 @@ app.get("/api/leagues/:id/teams", async (req, res) => {
                 getFixtures("/fixtures/upcoming", {
                     league_id: leagueId
                 }),
+
                 getFixtures("/fixtures/results", {
                     league_id: leagueId
                 })
@@ -546,17 +636,11 @@ app.get("/api/leagues/:id/teams", async (req, res) => {
                 return sendError(res, resultsResult);
             }
 
-            const upcomingMatches = getItems(
-                upcomingResult.data,
-                "matches"
-            );
+            matches = [
+                ...getItems(upcomingResult.data, "matches"),
+                ...getItems(resultsResult.data, "matches")
+            ];
 
-            const previousMatches = getItems(
-                resultsResult.data,
-                "matches"
-            );
-
-            matches = [...upcomingMatches, ...previousMatches];
         } else {
             const result = await getFixtures("/fixtures/upcoming", {
                 league_id: leagueId
@@ -579,6 +663,7 @@ app.get("/api/leagues/:id/teams", async (req, res) => {
             data: { teams },
             cached: false
         });
+
     } catch (error) {
         res.status(500).json({
             success: false,
@@ -587,7 +672,10 @@ app.get("/api/leagues/:id/teams", async (req, res) => {
     }
 });
 
-// معلومات الفريق
+// =====================================
+// Team details
+// =====================================
+
 app.get("/api/teams/:id", async (req, res) => {
     try {
         const teamId = req.params.id;
@@ -606,12 +694,19 @@ app.get("/api/teams/:id", async (req, res) => {
             success: true,
             data: result.data.data ?? result.data
         });
+
     } catch (error) {
-        res.status(500).json({ success: false, error: error.message });
+        res.status(500).json({
+            success: false,
+            error: error.message
+        });
     }
 });
 
-// مباريات الفريق
+// =====================================
+// Team matches
+// =====================================
+
 app.get("/api/teams/:id/matches", async (req, res) => {
     try {
         const teamId = req.params.id;
@@ -628,46 +723,340 @@ app.get("/api/teams/:id/matches", async (req, res) => {
 
         const matches = getItems(result.data, "matches").map(convertMatch);
 
-        res.json({ success: true, data: { matches } });
+        res.json({
+            success: true,
+            data: { matches }
+        });
+
     } catch (error) {
-        res.status(500).json({ success: false, error: error.message });
+        res.status(500).json({
+            success: false,
+            error: error.message
+        });
     }
 });
 
-// تشغيل السيرفر
-app.get("/api/test-players", async (req, res) => {
+// =====================================
+// News
+// =====================================
+
+const NEWS_FEED_URL =
+    "https://feeds.footballco.com/kooora/feed/6p5bsxot7te8yick";
+
+let newsCache = {
+    data: null,
+    time: 0
+};
+
+const NEWS_CACHE_TIME = 10 * 60 * 1000;
+
+app.get("/api/news", async (req, res) => {
     try {
-        const response = await fetch(
-            `${API_URL}/players?league_id=15&season_id=103535&limit=100`,
-            {
-                headers: {
-                    Authorization: `Bearer ${process.env.FOOTBALL_DATA_KEY}`
-                }
+        if (
+            newsCache.data &&
+            Date.now() - newsCache.time < NEWS_CACHE_TIME
+        ) {
+            return res.json({
+                success: true,
+                cached: true,
+                data: newsCache.data
+            });
+        }
+
+        const feed = await rssParser.parseURL(NEWS_FEED_URL);
+
+        const news = feed.items.slice(0, 12).map(item => {
+            const content =
+                item["content:encoded"] ||
+                item.content ||
+                "";
+
+            const imageMatch = content.match(
+                /<img[^>]+src=["']([^"']+)["']/i
+            );
+
+            return {
+                title: item.title || "خبر رياضي",
+                link: item.link || "",
+                image:
+                    item.enclosure?.url ||
+                    imageMatch?.[1] ||
+                    "",
+                date: item.isoDate || item.pubDate || "",
+                source: "كووورة"
+            };
+        });
+
+        newsCache = {
+            data: news,
+            time: Date.now()
+        };
+
+        res.json({
+            success: true,
+            cached: false,
+            data: news
+        });
+
+    } catch (error) {
+        console.error("News Error:", error.message);
+
+        if (newsCache.data) {
+            return res.json({
+                success: true,
+                cached: true,
+                data: newsCache.data
+            });
+        }
+
+        res.status(500).json({
+            success: false,
+            error: "تعذر تحميل الأخبار حاليًا"
+        });
+    }
+});
+
+// =====================================
+// Old match details
+// =====================================
+
+app.get("/api/matches/:id", async (req, res) => {
+    try {
+        const matchId = req.params.id;
+
+        if (!/^\d+$/.test(matchId)) {
+            return res.status(400).json({
+                success: false,
+                error: "رقم المباراة غير صحيح"
+            });
+        }
+
+        const result = await getFixtures(`/matches/${matchId}`);
+        if (result.status !== 200) return sendError(res, result);
+
+        res.json({
+            success: true,
+            data: result.data.data ?? result.data
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            error: error.message
+        });
+    }
+});
+
+// =====================================
+// PitchAPI
+// =====================================
+
+function getPitchKey() {
+    return process.env.PITCH_API_KEY?.trim();
+}
+
+// Cache for PitchAPI leagues
+let pitchLeaguesCache = {
+    data: null,
+    time: 0
+};
+
+const PITCH_LEAGUES_CACHE_TIME = 6 * 60 * 60 * 1000;
+
+// =====================================
+// PitchAPI leagues
+// =====================================
+
+app.get("/api/pitchapi/leagues", async (req, res) => {
+    try {
+        const apiKey = getPitchKey();
+
+        if (!apiKey) {
+            return res.status(500).json({
+                success: false,
+                error: "PITCH_API_KEY is missing"
+            });
+        }
+
+        if (
+            pitchLeaguesCache.data &&
+            Date.now() - pitchLeaguesCache.time < PITCH_LEAGUES_CACHE_TIME
+        ) {
+            return res.json({
+                success: true,
+                cached: true,
+                count: pitchLeaguesCache.data.length,
+                data: pitchLeaguesCache.data
+            });
+        }
+
+        const response = await fetch(`${PITCH_API_URL}/leagues`, {
+            headers: {
+                "X-API-KEY": apiKey,
+                "Accept": "application/json"
             }
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            return res.status(response.status).json({
+                success: false,
+                error: result.error?.message || "تعذر تحميل الدوريات"
+            });
+        }
+
+        const leagueList = result.data?.leagues || [];
+
+        pitchLeaguesCache = {
+            data: leagueList,
+            time: Date.now()
+        };
+
+        res.json({
+            success: true,
+            cached: false,
+            count: leagueList.length,
+            data: leagueList
+        });
+
+    } catch (error) {
+        console.error("PITCH LEAGUES ERROR:", error);
+
+        res.status(500).json({
+            success: false,
+            error: error.message
+        });
+    }
+});
+
+// =====================================
+// PitchAPI league matches
+// =====================================
+
+app.get("/api/pitchapi/leagues/:id/matches", async (req, res) => {
+    try {
+        const apiKey = getPitchKey();
+        const leagueId = req.params.id;
+
+        if (!apiKey) {
+            return res.status(500).json({
+                success: false,
+                error: "PITCH_API_KEY is missing"
+            });
+        }
+
+        if (!/^l_[A-Za-z0-9]+$/.test(leagueId)) {
+            return res.status(400).json({
+                success: false,
+                error: "معرف الدوري غير صحيح"
+            });
+        }
+
+        const url = new URL(
+            `${PITCH_API_URL}/leagues/${leagueId}/matches`
         );
 
-        const data = await response.json();
-        res.json(data);
-    } catch (error) {
-        res.status(500).json({ error: error.message });
-    }
-});
-app.get("/api/test-player-stats", async (req, res) => {
-    try {
-        const response = await fetch(
-            `${API_URL}/players/9004/stats?league_id=15&season_id=103535`,
-            {
-                headers: {
-                    Authorization: `Bearer ${process.env.FOOTBALL_DATA_KEY}`
-                }
-            }
-        );
+        url.searchParams.set("status", "all");
 
-        res.json(await response.json());
+        if (req.query.season) {
+            url.searchParams.set("season", req.query.season);
+        }
+
+        const response = await fetch(url, {
+            headers: {
+                "X-API-KEY": apiKey,
+                "Accept": "application/json"
+            }
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            return res.status(response.status).json({
+                success: false,
+                error:
+                    result.error?.message ||
+                    "تعذر تحميل مباريات الدوري"
+            });
+        }
+
+        res.json({
+            success: true,
+            data: result.data
+        });
+
     } catch (error) {
-        res.status(500).json({ error: error.message });
+        console.error("PITCH MATCHES ERROR:", error);
+
+        res.status(500).json({
+            success: false,
+            error: error.message
+        });
     }
 });
+
+// =====================================
+// PitchAPI fixtures by date
+// =====================================
+
+app.get("/api/pitchapi/fixtures/:date", async (req, res) => {
+    try {
+        const apiKey = getPitchKey();
+
+        if (!apiKey) {
+            return res.status(500).json({
+                success: false,
+                source: "LOCAL SERVER",
+                error: "PITCH_API_KEY is missing"
+            });
+        }
+
+        const date = encodeURIComponent(req.params.date);
+        const url = `${PITCH_API_URL}/date/${date}?status=upcoming`;
+
+        const response = await fetch(url, {
+            method: "GET",
+            headers: {
+                "X-API-KEY": apiKey,
+                "Accept": "application/json"
+            }
+        });
+
+        const responseText = await response.text();
+
+        let data;
+
+        try {
+            data = JSON.parse(responseText);
+        } catch {
+            data = {
+                raw_response: responseText
+            };
+        }
+
+        res.status(response.status).json({
+            success: response.ok,
+            source: "PITCH API",
+            status: response.status,
+            data
+        });
+
+    } catch (error) {
+        console.error("PITCH API ERROR:", error);
+
+        res.status(500).json({
+            success: false,
+            source: "LOCAL SERVER",
+            error: error.message
+        });
+    }
+});
+
+// =====================================
+// Start server
+// =====================================
+
 app.listen(PORT, "0.0.0.0", () => {
     console.log(`KORA WALEED running at http://localhost:${PORT}`);
 });
