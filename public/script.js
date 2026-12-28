@@ -1,3 +1,4 @@
+
 const matchesContainer = document.getElementById("matches");
 const upcomingContainer = document.getElementById("upcoming-matches");
 
@@ -268,43 +269,51 @@ function getLeagueSearchText(league) {
     return normalizeSearch([name, code, ...aliases].join(" "));
 }
 
-// إنشاء قائمة النتائج تحت مربع البحث
+// إنشاء قائمة النتائج
 function createSearchDropdown() {
     const searchInput = document.getElementById("league-search");
     if (!searchInput) return null;
+
+    const searchBar = searchInput.closest(".top-search");
+    if (!searchBar) return null;
 
     let dropdown = document.getElementById("league-search-results");
 
     if (!dropdown) {
         dropdown = document.createElement("div");
         dropdown.id = "league-search-results";
-
-        Object.assign(dropdown.style, {
-            position: "absolute",
-            top: "100%",
-            right: "16px",
-            left: "16px",
-            maxWidth: "700px",
-            margin: "0 auto",
-            background: "#17263d",
-            border: "1px solid rgba(255,255,255,0.15)",
-            borderRadius: "0 0 12px 12px",
-            boxShadow: "0 8px 20px rgba(0,0,0,0.35)",
-            maxHeight: "300px",
-            overflowY: "auto",
-            display: "none",
-            zIndex: "3000"
-        });
-
-        const searchBar = searchInput.closest(".top-search");
-        searchBar.style.position = "sticky";
-        searchBar.style.top = "0";
         searchBar.appendChild(dropdown);
     }
+
+    Object.assign(searchBar.style, {
+        position: "sticky",
+        top: "0",
+        zIndex: "999999",
+        overflow: "visible"
+    });
+
+    Object.assign(dropdown.style, {
+        position: "absolute",
+        top: "100%",
+        right: "0",
+        left: "0",
+        width: "100%",
+        maxWidth: "700px",
+        margin: "0 auto",
+        background: "#17263d",
+        border: "1px solid rgba(255,255,255,0.15)",
+        borderRadius: "0 0 12px 12px",
+        boxShadow: "0 8px 20px rgba(0,0,0,0.35)",
+        maxHeight: "300px",
+        overflowY: "auto",
+        display: "none",
+        zIndex: "1000000"
+    });
 
     return dropdown;
 }
 
+// عرض نتائج البحث
 function showSearchResults(leagues) {
     const dropdown = createSearchDropdown();
     if (!dropdown) return;
@@ -497,4 +506,3 @@ loadMatches();
 loadUpcoming();
 loadNews();
 loadLeagues();
-
