@@ -1,20 +1,10 @@
 
-const params = new URLSearchParams(location.search);
+const params = new URLSearchParams(window.location.search);
 const leagueId = params.get("league");
 
 const leagueName = document.getElementById("league-name");
 const standingsContainer = document.getElementById("league-standings");
 const matchesContainer = document.getElementById("league-matches");
-
-function escapeHTML(value) {
-    return String(value ?? "").replace(/[&<>"']/g, char => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-    })[char]);
-}
 
 async function fetchAPI(url) {
     const response = await fetch(url);
@@ -25,6 +15,16 @@ async function fetchAPI(url) {
     }
 
     return data;
+}
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
 }
 
 function getTeam(team) {
@@ -40,6 +40,8 @@ function calculateStandings(matches) {
 
     function addTeam(team) {
         const info = getTeam(team);
+
+        if (!info.id) return null;
 
         if (!teams.has(info.id)) {
             teams.set(info.id, {
@@ -64,6 +66,8 @@ function calculateStandings(matches) {
 
         const home = addTeam(match.home_team);
         const away = addTeam(match.away_team);
+
+        if (!home || !away) return;
 
         const hs = Number(match.score_home);
         const as = Number(match.score_away);
@@ -230,11 +234,7 @@ async function loadLeague() {
 
         leagueName.textContent = league.name;
 
-        const finished = matches.filter(match =>
-            match.status === "finished"
-        );
-
-        const standings = calculateStandings(finished);
+        const standings = calculateStandings(matches);
 
         renderStandings(standings);
         renderMatches(matches);
@@ -247,4 +247,3 @@ async function loadLeague() {
 }
 
 loadLeague();
-
