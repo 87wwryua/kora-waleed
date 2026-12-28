@@ -20,7 +20,7 @@
         .top-search {
             position: sticky;
             top: 0;
-            z-index: 1000;
+            z-index: 2000;
             width: 100%;
             padding: 12px 16px;
             box-sizing: border-box;
@@ -120,6 +120,16 @@
 
 <body>
 
+    <!-- البحث في أعلى الموقع -->
+    <div class="top-search">
+        <input
+            type="search"
+            id="league-search"
+            placeholder="🔍 ابحث عن دوري... مثل الدوري السعودي أو Premier League"
+            autocomplete="off"
+        >
+    </div>
+
     <header>
         <h1>KORA WALEED ⚽</h1>
 
@@ -133,157 +143,113 @@
         </nav>
     </header>
 
-    <!-- البحث العلوي -->
-    <div class="top-search">
-        <input
-            type="search"
-            id="league-search"
-            placeholder="🔍 ابحث عن دوري... مثل الدوري السعودي أو Premier League"
-            autocomplete="off"
-        >
-    </div>
-
     <main>
 
-        <!-- الرئيسية -->
         <section class="hero" id="home">
             <h2>عالم كرة القدم بين يديك</h2>
             <p>أخبار، نتائج، انتقالات وإحصائيات كرة القدم</p>
         </section>
 
-        <!-- مباريات اليوم -->
         <section id="matches-section">
             <h2>⚽ مباريات اليوم</h2>
-
             <div id="matches">
                 جاري تحميل المباريات...
             </div>
         </section>
 
-        <!-- المباريات القادمة -->
         <section id="upcoming">
             <h2>📅 المباريات القادمة</h2>
-
             <div id="upcoming-matches">
                 جاري تحميل المباريات القادمة...
             </div>
         </section>
 
-        <!-- الأخبار -->
         <section id="news" class="news-section">
             <h2>🔥 آخر الأخبار</h2>
-
             <p class="news-subtitle">
                 أحدث أخبار كرة القدم لحظة بلحظة
             </p>
-
             <div id="news-container" class="news-grid">
                 <p>جاري تحميل الأخبار...</p>
             </div>
         </section>
 
-        <!-- الدوريات العالمية -->
         <section id="world">
             <h2>🌍 الدوريات العالمية</h2>
-
             <p class="news-subtitle">
                 ابحث عن الدوري أو الدولة بالعربي أو الإنجليزي من شريط البحث بالأعلى
             </p>
-
             <div id="leagues">
                 <p class="leagues-message">جاري تحميل الدوريات...</p>
             </div>
         </section>
 
-        <!-- ترتيب الدوريات -->
         <section id="standings">
             <h2>🏆 ترتيب الدوريات</h2>
-
             <p class="news-subtitle">
                 اختر الدوري لعرض جدول ترتيب الفرق
             </p>
 
             <div class="standings-leagues">
-
-                <a href="league-standings.html?league=15"
-                   class="standing-league-card">
-
+                <a href="league-standings.html?league=15" class="standing-league-card">
                     <img
                         src="https://www.premierleague.com/resources/v1.37.4/i/svg-files/elements/pl-logo-light.svg"
                         alt="شعار الدوري الإنجليزي"
                         loading="lazy"
                     >
-
                     <h3>الدوري الإنجليزي الممتاز</h3>
                     <p>عرض جدول الترتيب ←</p>
                 </a>
 
-                <a href="league-standings.html?league=10"
-                   class="standing-league-card">
-
+                <a href="league-standings.html?league=10" class="standing-league-card">
                     <img
                         src="https://upload.wikimedia.org/wikipedia/commons/0/03/LaLiga_logo_%282023%29.svg"
                         alt="شعار الدوري الإسباني"
                         loading="lazy"
                     >
-
                     <h3>الدوري الإسباني</h3>
                     <p>عرض جدول الترتيب ←</p>
                 </a>
-
             </div>
         </section>
 
-        <!-- إحصائيات الأندية -->
         <section id="stats">
             <h2>📊 إحصائيات الأندية</h2>
-
             <p class="news-subtitle">
                 اختر الدوري لمشاهدة إحصائيات أنديته
             </p>
 
             <div class="stats-league-cards">
-
-                <a href="stats.html?league=15"
-                   class="stats-league-card">
-
+                <a href="stats.html?league=15" class="stats-league-card">
                     <img
                         src="https://www.premierleague.com/resources/v1.37.4/i/svg-files/elements/pl-logo-light.svg"
                         alt="شعار الدوري الإنجليزي"
                         loading="lazy"
                     >
-
                     <h3>الدوري الإنجليزي الممتاز</h3>
                     <p>عرض إحصائيات الأندية ←</p>
                 </a>
 
-                <a href="stats.html?league=10"
-                   class="stats-league-card">
-
+                <a href="stats.html?league=10" class="stats-league-card">
                     <img
                         src="https://upload.wikimedia.org/wikipedia/commons/0/03/LaLiga_logo_%282023%29.svg"
                         alt="شعار الدوري الإسباني"
                         loading="lazy"
                     >
-
                     <h3>الدوري الإسباني</h3>
                     <p>عرض إحصائيات الأندية ←</p>
                 </a>
-
             </div>
         </section>
 
     </main>
 
-    <!-- التذييل -->
     <footer>
         <p>© 2026 KORA WALEED</p>
         <p>جميع الحقوق محفوظة</p>
     </footer>
 
-    <!-- قائمة الجوال -->
     <nav class="mobile-bottom-nav">
-
         <a href="#home">
             <span>⌂</span>
             <small>الرئيسية</small>
@@ -308,15 +274,11 @@
             <span>📊</span>
             <small>الإحصائيات</small>
         </a>
-
     </nav>
 
-    <!-- تحديد القسم النشط -->
     <script>
         document.addEventListener("DOMContentLoaded", () => {
-            const links = document.querySelectorAll(
-                ".mobile-bottom-nav a"
-            );
+            const links = document.querySelectorAll(".mobile-bottom-nav a");
 
             function updateActiveLink() {
                 const currentHash = window.location.hash || "#home";
@@ -334,14 +296,12 @@
             });
 
             window.addEventListener("hashchange", updateActiveLink);
-
             updateActiveLink();
         });
     </script>
 
     <script src="script.js"></script>
 
-    <!-- تشغيل Service Worker -->
     <script>
         if ("serviceWorker" in navigator) {
             window.addEventListener("load", () => {
