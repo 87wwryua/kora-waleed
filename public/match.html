@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KORA WALEED | تفاصيل المباراة</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>KORA WALEED ⚽</h1>
+    <nav>
+        <a href="index.html">الرئيسية</a>
+        <a href="league.html?league=15">الدوريات</a>
+    </nav>
+</header>
+
+<main class="match-details">
+
+    <div class="match-league" id="match-league">
+        جاري تحميل المباراة...
+    </div>
+
+    <section class="match-score-card">
+        <div class="match-team">
+            <img id="home-logo" src="" alt="">
+            <h2 id="home-name">الفريق الأول</h2>
+        </div>
+
+        <div class="match-result">
+            <div id="match-score">- : -</div>
+            <p id="match-status">موعد المباراة</p>
+            <p id="match-date"></p>
+        </div>
+
+        <div class="match-team">
+            <img id="away-logo" src="" alt="">
+            <h2 id="away-name">الفريق الثاني</h2>
+        </div>
+    </section>
+
+    <section class="match-section">
+        <h2>التشكيلات</h2>
+
+        <div class="lineup-tabs">
+            <button class="active" data-lineup="official">التشكيلة الرسمية</button>
+            <button data-lineup="expected">التشكيلة المتوقعة</button>
+        </div>
+
+        <div id="official-lineup">
+            <p>سيتم عرض التشكيلة عند إعلانها رسميًا.</p>
+        </div>
+
+        <div id="expected-lineup" hidden>
+            <p>التشكيلة المتوقعة غير متاحة حاليًا.</p>
+        </div>
+    </section>
+
+    <section class="match-section">
+        <h2>إحصائيات المباراة</h2>
+        <div id="match-stats">
+            جاري تحميل الإحصائيات...
+        </div>
+    </section>
+
+    <section class="match-section">
+        <h2>المواجهات السابقة</h2>
+        <div id="head-to-head">
+            جاري التحميل...
+        </div>
+    </section>
+
+    <section class="match-section">
+        <h2>معلومات الملعب</h2>
+        <div id="venue-info">جاري التحميل...</div>
+    </section>
+
+</main>
+
+<script src="match.js"></script>
+
+</body>
+</html>

@@ -2,15 +2,17 @@
 const params = new URLSearchParams(window.location.search);
 const leagueId = params.get("league");
 
-const leagueNames = {
-    15: "الدوري الإنجليزي الممتاز",
-    10: "الدوري الإسباني",
-    45: "دوري أبطال أوروبا"
-};
+const $ = id => document.getElementById(id);
 
-const leagueName = document.getElementById("league-name");
-const standingsContainer = document.getElementById("league-standings");
-const matchesContainer = document.getElementById("league-matches");
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
 
 async function fetchAPI(url) {
     const response = await fetch(url);
@@ -23,193 +25,170 @@ async function fetchAPI(url) {
     return data;
 }
 
-function escapeHTML(value) {
-    return String(value ?? "").replace(/[&<>"']/g, char => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-    })[char]);
+function getTeam(team) {
+    if (!team) return { name: "فريق غير معروف", logo: "" };
+
+    return {
+        name: team.name || team.team_name || "فريق غير معروف",
+        logo: team.image_url || team.logo || team.team_logo || ""
+    };
+}
+
+function formatDate(match) {
+    const value = match.time_utc || match.date || match.match_date;
+
+    if (!value) return "الموعد غير محدد";
+
+    const date = new Date(value);
+
+    if (isNaN(date.getTime())) return "الموعد غير محدد";
+
+    return date.toLocaleString("ar-SA", {
+        dateStyle: "medium",
+        timeStyle: "short",
+        timeZone: "Asia/Riyadh"
+    });
 }
 
 async function loadLeague() {
-    if (!leagueNames[leagueId]) {
-        leagueName.textContent = "الدوري غير معروف";
-        standingsContainer.textContent = "رابط الدوري غير صحيح.";
-        matchesContainer.textContent = "";
+    if (!leagueId || !leagueId.startsWith("l_")) {
+        $("league-name").textContent = "الدوري غير معروف";
+        $("league-info").textContent = "رابط الدوري غير صحيح.";
+        $("matches-container").textContent = "";
+        $("teams-container").textContent = "";
         return;
     }
 
-    leagueName.textContent = leagueNames[leagueId];
-
-    await Promise.all([
-        loadStandings(),
-        loadMatches()
-    ]);
-}
-
-async function loadStandings() {
-    standingsContainer.textContent = "جاري تحميل الترتيب...";
-
     try {
-        const data = await fetchAPI(
-            `/api/standings?league=${leagueId}`
+        const response = await fetchAPI("/api/pitchapi/leagues");
+        const leagues = response.data || [];
+
+        const league = leagues.find(item =>
+            String(item.id) === String(leagueId)
         );
 
-        const standings = data.data?.standings || [];
-
-        if (!Array.isArray(standings) || standings.length === 0) {
-            standingsContainer.textContent =
-                "بيانات الترتيب غير متاحة حاليًا.";
-            return;
+        if (!league) {
+            throw new Error("لم يتم العثور على هذا الدوري.");
         }
 
-        standingsContainer.innerHTML = `
-            <div class="table-wrapper">
-                <table class="standings-table">
-                    <thead>
-                        <tr>
-                            <th class="position-col">#</th>
-                            <th class="team-col">الفريق</th>
-                            <th>لعب</th>
-                            <th>فاز</th>
-                            <th>تعادل</th>
-                            <th>خسر</th>
-                            <th>له</th>
-                            <th>عليه</th>
-                            <th>الفارق</th>
-                            <th>النقاط</th>
-                        </tr>
-                    </thead>
+        $("league-name").textContent = league.name || "دوري كرة القدم";
+        $("league-country").textContent =
+            league.country_code || "";
 
-                    <tbody>
-                        ${standings.map((item, index) => {
-                            const team = item.team || {};
-                            const record = item.record || {};
-                            const goals = item.goals || {};
+        if (league.image_url) {
+            $("league-logo").src = league.image_url;
+            $("league-logo").hidden = false;
+        }
 
-                            const teamId = Number(team.team_id);
+        const seasons = Array.isArray(league.seasons)
+            ? league.seasons
+            : [];
 
-                            const name = escapeHTML(
-                                team.team_name_clean ||
-                                team.team_name ||
-                                "فريق"
-                            );
+        $("league-info").textContent =
+            "المواسم المتاحة: " +
+            (seasons.length ? seasons.join("، ") : "غير محددة");
 
-                            const logo = team.team_logo
-                                ? escapeHTML(team.team_logo)
-                                : "";
-
-                            const teamLink =
-                                Number.isInteger(teamId) && teamId > 0
-                                    ? `team.html?id=${teamId}`
-                                    : "#";
-
-                            return `
-                                <tr>
-                                    <td class="position-cell">
-                                        ${item.position ?? index + 1}
-                                    </td>
-
-                                    <td class="team-cell">
-                                        <a href="${teamLink}"
-                                           class="team standings-team"
-                                           style="text-decoration:none;color:inherit;cursor:pointer;">
-                                            ${logo
-                                                ? `<img src="${logo}" alt="" loading="lazy">`
-                                                : ""}
-                                            <span>${name}</span>
-                                        </a>
-                                    </td>
-
-                                    <td>${record.matches_played ?? "-"}</td>
-                                    <td>${record.wins ?? "-"}</td>
-                                    <td>${record.draws ?? "-"}</td>
-                                    <td>${record.losses ?? "-"}</td>
-                                    <td>${goals.for ?? "-"}</td>
-                                    <td>${goals.against ?? "-"}</td>
-                                    <td>${goals.difference ?? "-"}</td>
-
-                                    <td class="points-cell">
-                                        <strong>${record.points ?? "-"}</strong>
-                                    </td>
-                                </tr>
-                            `;
-                        }).join("")}
-                    </tbody>
-                </table>
-            </div>
-        `;
+        await loadMatches();
 
     } catch (error) {
-        standingsContainer.textContent = error.message;
+        $("league-name").textContent = "تعذر تحميل الدوري";
+        $("league-info").textContent = error.message;
+        $("matches-container").textContent = error.message;
+        $("teams-container").textContent = error.message;
     }
 }
 
 async function loadMatches() {
-    matchesContainer.textContent = "جاري تحميل المباريات...";
+    $("matches-container").textContent = "جاري تحميل المباريات...";
 
     try {
-        const data = await fetchAPI("/api/fixtures/upcoming");
-        const allMatches = data.data?.matches || [];
-
-        const matches = allMatches.filter(match =>
-            String(match.league?.league_id) === String(leagueId)
+        const data = await fetchAPI(
+            `/api/pitchapi/leagues/${encodeURIComponent(leagueId)}/matches?status=all`
         );
 
-        if (matches.length === 0) {
-            matchesContainer.textContent =
-                "لا توجد مباريات قادمة لهذا الدوري حاليًا.";
+        const matches =
+            data.data?.matches ||
+            data.data ||
+            [];
+
+        if (!Array.isArray(matches) || matches.length === 0) {
+            $("matches-container").textContent =
+                "لا توجد مباريات متاحة لهذا الدوري حاليًا.";
+            $("teams-container").textContent =
+                "لا توجد بيانات فرق متاحة.";
             return;
         }
 
-        matchesContainer.innerHTML = matches.map(match => {
-            const home = match.home_team || {};
-            const away = match.away_team || {};
-            const score = match.goals || {};
+        const teams = new Map();
 
-            const date = match.date_unix
-                ? new Date(Number(match.date_unix) * 1000)
-                : new Date(match.match_date);
+        matches.forEach(match => {
+            const home = getTeam(match.home_team);
+            const away = getTeam(match.away_team);
 
-            const time = isNaN(date.getTime())
-                ? "الموعد غير محدد"
-                : date.toLocaleString("ar-SA", {
-                    dateStyle: "medium",
-                    timeStyle: "short",
-                    timeZone: "Asia/Riyadh"
+            if (match.home_team?.id) {
+                teams.set(match.home_team.id, {
+                    ...home,
+                    id: match.home_team.id
                 });
+            }
+
+            if (match.away_team?.id) {
+                teams.set(match.away_team.id, {
+                    ...away,
+                    id: match.away_team.id
+                });
+            }
+        });
+
+        $("teams-container").innerHTML = teams.size
+            ? [...teams.values()].map(team => `
+                <div class="team" style="display:flex;align-items:center;gap:10px;padding:10px 0;">
+                    ${team.logo
+                        ? `<img src="${escapeHTML(team.logo)}" alt="" width="30" height="30" style="object-fit:contain">`
+                        : ""}
+                    <span>${escapeHTML(team.name)}</span>
+                </div>
+            `).join("")
+            : "لا توجد بيانات فرق متاحة.";
+
+        $("matches-container").innerHTML = matches.map(match => {
+            const home = getTeam(match.home_team);
+            const away = getTeam(match.away_team);
+
+            const homeScore = match.score_home ?? "-";
+            const awayScore = match.score_away ?? "-";
+
+            const status = match.status || "";
 
             return `
                 <div class="match-card">
                     <div class="team">
-                        ${home.team_logo
-                            ? `<img src="${escapeHTML(home.team_logo)}" alt="" loading="lazy">`
+                        ${home.logo
+                            ? `<img src="${escapeHTML(home.logo)}" alt="">`
                             : ""}
-                        <span>${escapeHTML(home.team_name || "الفريق الأول")}</span>
+                        <span>${escapeHTML(home.name)}</span>
                     </div>
 
-                    <div class="score">
-                        <strong>
-                            ${escapeHTML(score.home ?? "-")} -
-                            ${escapeHTML(score.away ?? "-")}
-                        </strong>
-                        <small>${escapeHTML(time)}</small>
+                    <div class="match-score">
+                        <strong>${escapeHTML(homeScore)} - ${escapeHTML(awayScore)}</strong>
+                        <small>${escapeHTML(formatDate(match))}</small>
+                        <small>${escapeHTML(status)}</small>
                     </div>
 
                     <div class="team">
-                        ${away.team_logo
-                            ? `<img src="${escapeHTML(away.team_logo)}" alt="" loading="lazy">`
+                        ${away.logo
+                            ? `<img src="${escapeHTML(away.logo)}" alt="">`
                             : ""}
-                        <span>${escapeHTML(away.team_name || "الفريق الثاني")}</span>
+                        <span>${escapeHTML(away.name)}</span>
                     </div>
                 </div>
             `;
         }).join("");
 
     } catch (error) {
-        matchesContainer.textContent = error.message;
+        $("matches-container").textContent = error.message;
+        $("teams-container").textContent =
+            "تعذر تحميل الفرق.";
     }
 }
 

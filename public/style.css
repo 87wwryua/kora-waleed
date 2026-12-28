@@ -1246,3 +1246,572 @@ body {
         padding-bottom: 95px;
     }
 }
+/* KORA WALEED - Premium Match Cards */
+
+@media (max-width: 768px) {
+
+    #matches,
+    #upcoming-matches {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 12px;
+    }
+
+    .match-card {
+        position: relative;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        align-items: center;
+        gap: 8px;
+        width: 100%;
+        min-width: 0;
+        padding: 18px 10px;
+        margin: 0;
+        border: 1px solid #29476b;
+        border-radius: 16px;
+        background: linear-gradient(145deg, #172943, #101d30);
+        box-shadow: 0 5px 16px rgba(0, 0, 0, 0.18);
+    }
+
+    .match-card .team {
+        min-width: 0;
+        gap: 9px;
+        font-size: 13px;
+        font-weight: 700;
+        color: #f1f5fb;
+    }
+
+    .match-card .team img {
+        width: 42px;
+        height: 42px;
+        object-fit: contain;
+    }
+
+    .match-card .team span {
+        max-width: 100%;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    .match-card .score {
+        min-width: 85px;
+        gap: 6px;
+        padding: 9px 5px;
+        border-radius: 12px;
+        background: rgba(39, 138, 255, 0.08);
+    }
+
+    .match-card .score strong {
+        font-size: 22px;
+        font-weight: 900;
+        color: #62b5ff;
+        direction: ltr;
+        white-space: nowrap;
+    }
+
+    .match-card .score small {
+        font-size: 10px;
+        line-height: 1.5;
+        color: #a9bad0;
+        text-align: center;
+    }
+
+    .match-card:active {
+        transform: scale(0.985);
+    }
+}
+/* KORA WALEED - Football Background */
+
+body {
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(25, 91, 160, 0.20), transparent 55%),
+        radial-gradient(ellipse at 100% 80%, rgba(0, 110, 255, 0.09), transparent 45%),
+        #080e19 !important;
+    position: relative;
+    isolation: isolate;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background:
+        radial-gradient(circle at center,
+            transparent 0 115px,
+            rgba(65, 145, 220, 0.055) 116px 117px,
+            transparent 118px),
+        linear-gradient(90deg,
+            transparent 49.9%,
+            rgba(65, 145, 220, 0.045) 50%,
+            transparent 50.1%),
+        repeating-linear-gradient(
+            135deg,
+            transparent 0 65px,
+            rgba(65, 145, 220, 0.018) 66px 67px,
+            transparent 68px 130px
+        );
+
+    opacity: 0.8;
+}
+/* Compact News Design */
+.news-section {
+    padding: 25px 4%;
+}
+
+.news-section h2 {
+    font-size: 22px;
+    border-right: 4px solid #1687ff;
+    padding-right: 10px;
+    margin-bottom: 6px;
+}
+
+.news-subtitle {
+    font-size: 13px;
+    color: #91a2bb;
+    margin-bottom: 18px;
+}
+
+.news-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.news-card {
+    background: #101b2d;
+    border: 1px solid #24344d;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: 0.2s;
+}
+
+.news-card:hover {
+    border-color: #1687ff;
+    transform: translateY(-3px);
+}
+
+.news-card img,
+.news-placeholder {
+    width: 100%;
+    height: 115px;
+    object-fit: cover;
+}
+
+.news-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #123b70, #101b2d);
+    color: #8fc5ff;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.news-content {
+    padding: 11px;
+}
+
+.news-content h3 {
+    font-size: 13px;
+    line-height: 1.7;
+    min-height: 66px;
+    margin: 0;
+}
+
+.news-content span {
+    font-size: 11px;
+    margin: 8px 0;
+}
+
+.news-content a {
+    font-size: 12px;
+    text-decoration: none;
+}
+
+@media (max-width: 900px) {
+    .news-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 500px) {
+    .news-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+    }
+
+    .news-card img,
+    .news-placeholder {
+        height: 100px;
+    }
+}
+/* KORA WALEED - Standings Design */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    background: #101b2d;
+    border: 1px solid #24344d;
+    border-radius: 14px;
+    margin-top: 20px;
+}
+
+.standings-table {
+    width: 100%;
+    min-width: 750px;
+    border-collapse: collapse;
+    text-align: center;
+    font-size: 14px;
+}
+
+.standings-table thead {
+    background: #172944;
+}
+
+.standings-table th {
+    color: #91bfff;
+    padding: 15px 10px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.standings-table td {
+    padding: 13px 10px;
+    border-bottom: 1px solid #24344d;
+    color: #dce7f5;
+}
+
+.standings-table tbody tr {
+    transition: background 0.2s;
+}
+
+.standings-table tbody tr:hover {
+    background: #192c46;
+}
+
+.standings-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.standings-table td:nth-child(2) {
+    text-align: right;
+    font-weight: 700;
+    min-width: 180px;
+}
+
+.standings-table td:nth-child(2) a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: white;
+    text-decoration: none;
+}
+
+.standings-table td:nth-child(2) img {
+    width: 27px;
+    height: 27px;
+    object-fit: contain;
+}
+
+.standings-table td:last-child {
+    color: #35a0ff;
+    font-weight: 900;
+    font-size: 16px;
+}
+
+.standings-table tbody tr:nth-child(1) td:first-child {
+    color: #35c987;
+    font-weight: 900;
+}
+
+@media (max-width: 600px) {
+    .standings-table {
+        font-size: 12px;
+    }
+
+    .standings-table th,
+    .standings-table td {
+        padding: 11px 8px;
+    }
+}
+
+.standings-leagues {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.standing-league-card {
+    display: block;
+    background: #101b2d;
+    border: 1px solid #24344d;
+    border-radius: 14px;
+    padding: 22px;
+    text-decoration: none;
+    color: white;
+    transition: 0.2s;
+}
+
+.standing-league-card:hover {
+    border-color: #1687ff;
+    transform: translateY(-4px);
+}
+
+.standing-league-card span {
+    font-size: 30px;
+}
+
+.standing-league-card h3 {
+    margin: 12px 0 6px;
+    font-size: 16px;
+}
+
+.standing-league-card p {
+    color: #1687ff;
+    font-size: 13px;
+}
+
+@media (max-width: 500px) {
+    .standings-leagues {
+        grid-template-columns: 1fr;
+    }
+}
+
+.standing-league-card img {
+    width: 90px;
+    height: 75px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 15px;
+}
+/* Bigger League Logos */
+
+.standing-league-card {
+    text-align: center;
+}
+.standing-league-card img {
+    width: 190px;
+    height: 110px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 15px;
+    padding: 8px;
+    background: #ffffff;
+    border-radius: 14px;
+}
+
+.standing-league-card h3 {
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+/* ===== إحصائيات الأندية ===== */
+
+.stats-league-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 25px;
+}
+
+.stats-league-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    min-height: 250px;
+    padding: 25px 18px;
+    background: linear-gradient(145deg, #14243b, #0c1525);
+    border: 1px solid #263d5c;
+    border-radius: 18px;
+    text-align: center;
+    text-decoration: none;
+    color: white;
+    transition: 0.25s ease;
+}
+
+.stats-league-card:hover {
+    transform: translateY(-6px);
+    border-color: #168cff;
+    box-shadow: 0 10px 30px #007bff22;
+}
+
+.stats-league-card img {
+    display: block;
+    width: 150px;
+    height: 100px;
+    max-width: 100%;
+    object-fit: contain;
+    padding: 12px;
+    background: white;
+    border-radius: 14px;
+}
+
+.stats-league-card h3 {
+    color: white;
+    font-size: 19px;
+    margin: 0;
+}
+
+.stats-league-card p {
+    color: #38a5ff;
+    font-weight: 700;
+    margin: 0;
+}
+
+@media (max-width: 600px) {
+    .stats-league-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .stats-league-card {
+        min-height: 220px;
+    }
+}
+
+/* KORA WALEED - Match Details */
+
+.match-details {
+    width: min(950px, 94%);
+    margin: 35px auto;
+    color: #fff;
+}
+
+.match-details > section,
+.match-league {
+    background: #101b2d;
+    border: 1px solid #263b58;
+    border-radius: 16px;
+    padding: 22px;
+    margin-bottom: 22px;
+}
+
+.match-league {
+    text-align: center;
+    color: #38a5ff;
+    font-weight: 800;
+}
+
+.match-score-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 15px;
+    text-align: center;
+}
+
+.match-team {
+    flex: 1;
+    min-width: 0;
+}
+
+.match-team img {
+    width: 85px;
+    height: 85px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 12px;
+}
+
+.match-team h2 {
+    font-size: 17px;
+    overflow-wrap: anywhere;
+}
+
+.match-result {
+    min-width: 140px;
+    text-align: center;
+}
+
+#match-score {
+    font-size: 38px;
+    font-weight: 900;
+    color: #38a5ff;
+}
+
+#match-status,
+#match-date {
+    color: #b9c6d8;
+    margin-top: 8px;
+}
+
+.match-section h2 {
+    border-right: 4px solid #168cff;
+    padding-right: 12px;
+    margin-bottom: 20px;
+}
+
+.lineup-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.lineup-tabs button {
+    background: #1c2d45;
+    color: white;
+    border: 1px solid #34506f;
+    padding: 10px 16px;
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+.lineup-tabs button.active {
+    background: #087ee5;
+    border-color: #087ee5;
+}
+
+.lineup-player,
+.h2h-match,
+.stat-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: #17263b;
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 9px;
+}
+
+.stat-row {
+    text-align: center;
+}
+
+.stat-label {
+    flex: 1;
+    color: #b9c6d8;
+}
+
+.team-lineup {
+    margin-bottom: 20px;
+}
+
+@media (max-width: 600px) {
+    .match-score-card {
+        gap: 5px;
+    }
+
+    .match-team img {
+        width: 55px;
+        height: 55px;
+    }
+
+    .match-team h2 {
+        font-size: 13px;
+    }
+
+    .match-result {
+        min-width: 95px;
+    }
+
+    #match-score {
+        font-size: 28px;
+    }
+}

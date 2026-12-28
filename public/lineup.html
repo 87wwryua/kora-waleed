@@ -1,0 +1,386 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KORA WALEED | التشكيلة</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #080e19;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .lineup-page {
+            width: min(100%, 1050px);
+            margin: auto;
+            padding: 18px 12px 40px;
+        }
+
+        .lineup-header,
+        .lineup-panel {
+            background: linear-gradient(145deg, #14243a, #0c1728);
+            border: 1px solid #263b56;
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 18px;
+        }
+
+        .lineup-header {
+            text-align: center;
+        }
+
+        #match-status {
+            color: #8ebcff;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .lineup-teams {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .lineup-team {
+            text-align: center;
+            min-width: 0;
+        }
+
+        .lineup-team img {
+            width: 55px;
+            height: 55px;
+            object-fit: contain;
+            display: block;
+            margin: auto auto 8px;
+        }
+
+        .lineup-team strong {
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        #match-score {
+            font-size: 23px;
+            font-weight: bold;
+            color: white;
+            direction: ltr;
+        }
+
+        .lineup-panel h2 {
+            text-align: center;
+            font-size: 19px;
+            margin: 0 0 16px;
+        }
+
+        .formation-labels {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .formation-box {
+            text-align: center;
+            background: #101e31;
+            border: 1px solid #263b56;
+            padding: 12px 5px;
+            border-radius: 10px;
+            font-size: 12px;
+        }
+
+        .formation-box strong {
+            display: block;
+            margin-top: 5px;
+            font-size: 17px;
+        }
+
+        .pitch-legend {
+            display: flex;
+            justify-content: center;
+            gap: 22px;
+            flex-wrap: wrap;
+            margin: 12px 0;
+            font-size: 12px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .legend-dot {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+        }
+
+        .football-pitch {
+            position: relative;
+            width: 100%;
+            max-width: 560px;
+            height: 720px;
+            margin: 15px auto;
+            overflow: hidden;
+            border: 3px solid #d2e0d0;
+            border-radius: 8px;
+            background:
+                repeating-linear-gradient(
+                    0deg,
+                    #164b39 0px,
+                    #164b39 90px,
+                    #1b5740 90px,
+                    #1b5740 180px
+                );
+        }
+
+        .pitch-line {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            border-top: 2px solid #ffffff99;
+        }
+
+        .pitch-circle {
+            position: absolute;
+            width: 115px;
+            height: 115px;
+            border: 2px solid #ffffff99;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .pitch-area {
+            position: absolute;
+            left: 25%;
+            width: 50%;
+            height: 13%;
+            border: 2px solid #ffffff99;
+        }
+
+        .pitch-area.top {
+            top: 0;
+            border-top: 0;
+        }
+
+        .pitch-area.bottom {
+            bottom: 0;
+            border-bottom: 0;
+        }
+
+        .pitch-player {
+            position: absolute;
+            width: 90px;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        .pitch-player .player-number {
+            width: 27px;
+            height: 27px;
+            margin: auto;
+            border-radius: 50%;
+            border: 2px solid white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 11px;
+        }
+
+        .pitch-player small {
+            display: block;
+            width: 90px;
+            margin: 4px auto 0;
+            padding: 3px 2px;
+            color: white;
+            background: #081321ed;
+            border-radius: 5px;
+            font-size: 9px;
+            line-height: 1.5;
+            white-space: normal;
+            overflow-wrap: anywhere;
+        }
+
+        .pitch-player span {
+            display: block;
+            font-size: 9px;
+            line-height: 1.4;
+            font-weight: bold;
+            margin-top: 2px;
+            white-space: normal;
+        }
+
+        .bench-section {
+            margin-top: 22px;
+        }
+
+        .bench-section h3 {
+            font-size: 16px;
+            margin-bottom: 12px;
+        }
+
+        .bench-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 9px;
+        }
+
+        .bench-card {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            padding: 11px;
+            border-radius: 10px;
+            background: #101e31;
+            border: 1px solid #263b56;
+            font-size: 12px;
+            min-width: 0;
+            overflow-wrap: anywhere;
+        }
+
+        .bench-card strong {
+            font-size: 13px;
+        }
+
+        .bench-card small {
+            color: #aabbd0;
+        }
+
+        .empty-lineup {
+            text-align: center;
+            color: #b7c5d8;
+            padding: 25px 10px;
+        }
+
+        @media (max-width: 600px) {
+            .lineup-page {
+                padding: 10px 8px 30px;
+            }
+
+            .football-pitch {
+                height: 650px;
+            }
+
+            .pitch-player {
+                width: 75px;
+            }
+
+            .pitch-player small {
+                width: 75px;
+                font-size: 8px;
+            }
+
+            .pitch-player span {
+                font-size: 8px;
+            }
+
+            .pitch-player .player-number {
+                width: 25px;
+                height: 25px;
+            }
+
+            .lineup-team img {
+                width: 43px;
+                height: 43px;
+            }
+
+            .lineup-team strong {
+                font-size: 11px;
+            }
+
+            .bench-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="lineup-page">
+
+    <section class="lineup-header">
+        <div id="match-status">جاري تحميل المباراة...</div>
+
+        <div class="lineup-teams">
+            <div class="lineup-team">
+                <img id="home-logo" src="" alt="">
+                <strong id="home-name">الفريق الأول</strong>
+            </div>
+
+            <div id="match-score">- : -</div>
+
+            <div class="lineup-team">
+                <img id="away-logo" src="" alt="">
+                <strong id="away-name">الفريق الثاني</strong>
+            </div>
+        </div>
+    </section>
+
+    <section class="lineup-panel">
+        <h2 id="lineup-title">التشكيلة المتوقعة</h2>
+
+        <div class="formation-labels">
+            <div class="formation-box">
+                <span id="home-label">الفريق الأول</span>
+                <strong id="home-formation">-</strong>
+            </div>
+
+            <div class="formation-box">
+                <span id="away-label">الفريق الثاني</span>
+                <strong id="away-formation">-</strong>
+            </div>
+        </div>
+
+        <div class="pitch-legend">
+            <div class="legend-item">
+                <span class="legend-dot" style="background:#2589ff"></span>
+                الفريق الأول
+            </div>
+
+            <div class="legend-item">
+                <span class="legend-dot" style="background:#ff9b35"></span>
+                الفريق الثاني
+            </div>
+        </div>
+
+        <div id="pitch-container">
+            <div class="empty-lineup">جاري تحميل التشكيلة...</div>
+        </div>
+    </section>
+
+    <section class="lineup-panel bench-section">
+        <h2>اللاعبون الاحتياط</h2>
+
+        <h3 id="home-bench-title">بدلاء الفريق الأول</h3>
+        <div id="home-bench" class="bench-grid"></div>
+
+        <h3 id="away-bench-title" style="margin-top:22px">
+            بدلاء الفريق الثاني
+        </h3>
+        <div id="away-bench" class="bench-grid"></div>
+    </section>
+
+</main>
+
+<script src="match-sections.js"></script>
+
+</body>
+</html>

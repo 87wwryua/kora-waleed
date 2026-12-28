@@ -2,11 +2,13 @@
 {
   "name": "kora-waleed",
   "version": "1.0.0",
-  "description": "KORA WALEED Football Website",
-  "main": "server.js",
+  "description": "KORA WALEED Football App",
+  "main": "electron.js",
   "scripts": {
     "start": "node server.js",
-    "dev": "nodemon server.js"
+    "dev": "nodemon server.js",
+    "app": "electron .",
+    "build:win": "electron-builder --win"
   },
   "keywords": [],
   "author": "",
@@ -14,9 +16,29 @@
   "type": "commonjs",
   "dependencies": {
     "dotenv": "^18.0.10",
-    "express": "^5.3.0"
+    "express": "^5.3.0",
+    "rss-parser": "^3.13.0"
   },
   "devDependencies": {
-    "nodemon": "^3.1.11"
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "nodemon": "^3.1.14"
+  },
+  "build": {
+    "appId": "com.korawaleed.app",
+    "productName": "KORA WALEED",
+    "files": [
+      "electron.js",
+      "server.js",
+      "public/**/*",
+      "package.json",
+      "node_modules/**/*"
+    ],
+    "win": {
+      "target": "nsis"
+    }
+  },
+  "allowScripts": {
+    "electron@45.8.2": true
   }
 }

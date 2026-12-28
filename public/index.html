@@ -1,7 +1,6 @@
 
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,15 +8,104 @@
     <title>KORA WALEED | كورة وليد</title>
 
     <link rel="stylesheet" href="style.css">
-
-    <!-- إعدادات تثبيت التطبيق -->
     <link rel="manifest" href="/manifest.json">
+
     <meta name="theme-color" content="#101b2d">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="KORA WALEED">
+
     <link rel="apple-touch-icon" href="/icon.png">
 
+    <style>
+        #league-search {
+            width: 100%;
+            max-width: 500px;
+            display: block;
+            margin: 20px auto;
+            padding: 14px 18px;
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 12px;
+            background: rgba(255,255,255,0.06);
+            color: inherit;
+            font-size: 15px;
+            outline: none;
+            direction: auto;
+            box-sizing: border-box;
+        }
+
+        #league-search:focus {
+            border-color: #3987ff;
+        }
+
+        #league-search::placeholder {
+            color: #999;
+        }
+
+        #leagues {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .pitch-league-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            min-height: 170px;
+            padding: 18px 12px;
+            text-align: center;
+            text-decoration: none;
+            color: inherit;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.09);
+            border-radius: 14px;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .pitch-league-card:hover {
+            transform: translateY(-4px);
+            border-color: #3987ff;
+        }
+
+        .pitch-league-card img {
+            width: 65px;
+            height: 65px;
+            object-fit: contain;
+        }
+
+        .pitch-league-card h3 {
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .pitch-league-country,
+        .pitch-league-season {
+            font-size: 12px;
+            opacity: 0.7;
+        }
+
+        .leagues-message {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 20px;
+        }
+
+        @media (max-width: 480px) {
+            #leagues {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px;
+            }
+
+            .pitch-league-card {
+                min-height: 150px;
+                padding: 12px 8px;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -37,107 +125,207 @@
 
     <main>
 
+        <!-- الرئيسية -->
         <section class="hero" id="home">
             <h2>عالم كرة القدم بين يديك</h2>
             <p>أخبار، نتائج، انتقالات وإحصائيات كرة القدم</p>
         </section>
 
+        <!-- مباريات اليوم -->
         <section id="matches-section">
             <h2>⚽ مباريات اليوم</h2>
+
             <div id="matches">
                 جاري تحميل المباريات...
             </div>
         </section>
 
+        <!-- المباريات القادمة -->
         <section id="upcoming">
             <h2>📅 المباريات القادمة</h2>
+
             <div id="upcoming-matches">
                 جاري تحميل المباريات القادمة...
             </div>
         </section>
 
-        <section id="news">
+        <!-- الأخبار -->
+        <section id="news" class="news-section">
             <h2>🔥 آخر الأخبار</h2>
-            <div>
-                تابع أحدث أخبار كرة القدم هنا.
+
+            <p class="news-subtitle">
+                أحدث أخبار كرة القدم لحظة بلحظة
+            </p>
+
+            <div id="news-container" class="news-grid">
+                <p>جاري تحميل الأخبار...</p>
             </div>
         </section>
 
+        <!-- الدوريات العالمية -->
         <section id="world">
             <h2>🌍 الدوريات العالمية</h2>
 
+            <p class="news-subtitle">
+                ابحث عن الدوري أو الدولة بالعربي أو الإنجليزي
+            </p>
+
+            <input
+                type="search"
+                id="league-search"
+                placeholder="مثال: الدوري السعودي أو Premier League..."
+                autocomplete="off"
+            >
+
             <div id="leagues">
-                <a href="league.html?league=15">الدوري الإنجليزي</a>
-                <a href="league.html?league=10">الدوري الإسباني</a>
-                <a href="league.html?league=45">دوري أبطال أوروبا</a>
+                <p class="leagues-message">جاري تحميل الدوريات...</p>
             </div>
         </section>
 
+        <!-- ترتيب الدوريات -->
         <section id="standings">
             <h2>🏆 ترتيب الدوريات</h2>
-            <p>سيتم عرض جداول ترتيب الفرق هنا قريبًا.</p>
+
+            <p class="news-subtitle">
+                اختر الدوري لعرض جدول ترتيب الفرق
+            </p>
+
+            <div class="standings-leagues">
+
+                <a href="league-standings.html?league=15"
+                   class="standing-league-card">
+
+                    <img
+                        src="https://www.premierleague.com/resources/v1.37.4/i/svg-files/elements/pl-logo-light.svg"
+                        alt="شعار الدوري الإنجليزي"
+                        loading="lazy"
+                    >
+
+                    <h3>الدوري الإنجليزي الممتاز</h3>
+                    <p>عرض جدول الترتيب ←</p>
+                </a>
+
+                <a href="league-standings.html?league=10"
+                   class="standing-league-card">
+
+                    <img
+                        src="https://upload.wikimedia.org/wikipedia/commons/0/03/LaLiga_logo_%282023%29.svg"
+                        alt="شعار الدوري الإسباني"
+                        loading="lazy"
+                    >
+
+                    <h3>الدوري الإسباني</h3>
+                    <p>عرض جدول الترتيب ←</p>
+                </a>
+
+            </div>
         </section>
 
+        <!-- إحصائيات الأندية -->
         <section id="stats">
-            <h2>📊 الإحصائيات</h2>
-            <p>سيتم عرض إحصائيات الفرق واللاعبين هنا قريبًا.</p>
+            <h2>📊 إحصائيات الأندية</h2>
+
+            <p class="news-subtitle">
+                اختر الدوري لمشاهدة إحصائيات أنديته
+            </p>
+
+            <div class="stats-league-cards">
+
+                <a href="stats.html?league=15"
+                   class="stats-league-card">
+
+                    <img
+                        src="https://www.premierleague.com/resources/v1.37.4/i/svg-files/elements/pl-logo-light.svg"
+                        alt="شعار الدوري الإنجليزي"
+                        loading="lazy"
+                    >
+
+                    <h3>الدوري الإنجليزي الممتاز</h3>
+                    <p>عرض إحصائيات الأندية ←</p>
+                </a>
+
+                <a href="stats.html?league=10"
+                   class="stats-league-card">
+
+                    <img
+                        src="https://upload.wikimedia.org/wikipedia/commons/0/03/LaLiga_logo_%282023%29.svg"
+                        alt="شعار الدوري الإسباني"
+                        loading="lazy"
+                    >
+
+                    <h3>الدوري الإسباني</h3>
+                    <p>عرض إحصائيات الأندية ←</p>
+                </a>
+
+            </div>
         </section>
 
     </main>
 
+    <!-- التذييل -->
     <footer>
         <p>© 2026 KORA WALEED</p>
         <p>جميع الحقوق محفوظة</p>
     </footer>
-<nav class="mobile-bottom-nav">
-    <a href="#home">
-        <span>⌂</span>
-        <small>الرئيسية</small>
-    </a>
 
-    <a href="#world">
-        <span>🌍</span>
-        <small>الدوريات</small>
-    </a>
+    <!-- قائمة الجوال -->
+    <nav class="mobile-bottom-nav">
 
-    <a href="#matches-section">
-        <span>⚽</span>
-        <small>المباريات</small>
-    </a>
+        <a href="#home">
+            <span>⌂</span>
+            <small>الرئيسية</small>
+        </a>
 
-    <a href="#upcoming">
-        <span>📅</span>
-        <small>القادمة</small>
-    </a>
+        <a href="#world">
+            <span>🌍</span>
+            <small>الدوريات</small>
+        </a>
 
-    <a href="#stats">
-        <span>📊</span>
-        <small>الإحصائيات</small>
-    </a>
-</nav>
-<script>
-document.addEventListener("DOMContentLoaded", () => {
-    const links = document.querySelectorAll(".mobile-bottom-nav a");
+        <a href="#matches-section">
+            <span>⚽</span>
+            <small>المباريات</small>
+        </a>
 
-    function updateActiveLink() {
-        const currentHash = window.location.hash || "#home";
+        <a href="#upcoming">
+            <span>📅</span>
+            <small>القادمة</small>
+        </a>
 
-        links.forEach(link => {
-            link.classList.toggle(
-                "active",
-                link.getAttribute("href") === currentHash
+        <a href="#stats">
+            <span>📊</span>
+            <small>الإحصائيات</small>
+        </a>
+
+    </nav>
+
+    <!-- تحديد القسم النشط -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const links = document.querySelectorAll(
+                ".mobile-bottom-nav a"
             );
+
+            function updateActiveLink() {
+                const currentHash = window.location.hash || "#home";
+
+                links.forEach(link => {
+                    link.classList.toggle(
+                        "active",
+                        link.getAttribute("href") === currentHash
+                    );
+                });
+            }
+
+            links.forEach(link => {
+                link.addEventListener("click", updateActiveLink);
+            });
+
+            window.addEventListener("hashchange", updateActiveLink);
+
+            updateActiveLink();
         });
-    }
+    </script>
 
-    links.forEach(link => {
-        link.addEventListener("click", updateActiveLink);
-    });
-
-    window.addEventListener("hashchange", updateActiveLink);
-    updateActiveLink();
-});
-</script>
     <script src="script.js"></script>
 
     <!-- تشغيل Service Worker -->
@@ -152,3 +340,4 @@ document.addEventListener("DOMContentLoaded", () => {
 
 </body>
 </html>
+
