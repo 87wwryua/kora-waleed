@@ -1816,3 +1816,48 @@ body::before {
     }
 }
 
+
+.round-section {
+    margin: 15px 0;
+    background: #111d2b;
+    border: 1px solid #26384c;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.round-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 17px;
+    cursor: pointer;
+    color: white;
+    font-weight: bold;
+    list-style: none;
+}
+
+.round-title::-webkit-details-marker {
+    display: none;
+}
+
+.round-title::after {
+    content: "⌄";
+    color: #38c878;
+    font-size: 20px;
+}
+
+.round-section[open] .round-title::after {
+    content: "⌃";
+}
+
+.round-count {
+    color: #38c878;
+    font-size: 13px;
+    margin-right: auto;
+    margin-left: 15px;
+}
+
+.round-matches {
+    padding: 10px;
+    border-top: 1px solid #26384c;
+}
